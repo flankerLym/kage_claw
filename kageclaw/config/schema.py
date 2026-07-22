@@ -114,7 +114,7 @@ class ProvidersConfig(Base):
     openrouter: ProviderConfig = Field(
         default_factory=lambda: ProviderConfig(
             extra_headers={
-                "HTTP-Referer": "https://github.com/RikyZ90/kageClaw",
+                "HTTP-Referer": "https://github.com/flankerLym/kage_claw",
                 "X-Title": "kageClaw",
             }
         )

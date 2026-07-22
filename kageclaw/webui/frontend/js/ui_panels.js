@@ -911,13 +911,13 @@ window.openModal = async function (id) {
             const hasResolvedVersion = version && version !== "loading...";
 
             let releaseUrl = hasResolvedVersion
-                ? `https://api.github.com/repos/RikyZ90/kageClaw/releases/tags/v${version}`
-                : "https://api.github.com/repos/RikyZ90/kageClaw/releases/latest";
+                ? `https://api.github.com/repos/flankerLym/kageClaw/releases/tags/v${version}`
+                : "https://api.github.com/repos/flankerLym/kageClaw/releases/latest";
             let res = await fetch(releaseUrl);
 
             if (!res.ok && hasResolvedVersion) {
                 // fallback to latest
-                res = await fetch("https://api.github.com/repos/RikyZ90/kageClaw/releases/latest");
+                res = await fetch("https://api.github.com/repos/flankerLym/kageClaw/releases/latest");
             }
 
             if (res.ok) {
@@ -940,7 +940,7 @@ window.openModal = async function (id) {
             }
         } catch (e) {
             console.error("Changelog fetch error:", e);
-            contentEl.innerHTML = `<div style="color:var(--accent-red);padding:1rem;">Failed to load release notes. Please check your connection or visit <a href="https://github.com/RikyZ90/kageClaw/releases" target="_blank" style="color:var(--kage-gold)">GitHub</a>.</div>`;
+            contentEl.innerHTML = `<div style="color:var(--accent-red);padding:1rem;">Failed to load release notes. Please check your connection or visit <a href="https://github.com/flankerLym/kage_claw/releases" target="_blank" style="color:var(--kage-gold)">GitHub</a>.</div>`;
         }
     }
 };

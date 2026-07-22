@@ -104,12 +104,6 @@
                     <span class="material-icons-round">event_repeat</span> Automation
                     <span class="automation-badge-mini" id="automation-badge-mini" style="display:none"></span>
                 </button>
-                <button class="btn-command" onclick="openModal('knowledge-modal')">
-                    <span class="material-icons-round">library_books</span> Knowledge Base
-                </button>
-                <button class="btn-command" onclick="openModal('connected-apps-modal')">
-                    <span class="material-icons-round">apps</span> Apps
-                </button>
                 <button class="btn-command" onclick="openModal('settings-modal')">
                     <span class="material-icons-round">settings</span> Settings
                 </button>
@@ -141,7 +135,7 @@
 
             <div class="sidebar-footer">
                 <div class="footer-actions">
-                    <a href="https://github.com/RikyZ90/kageClaw" target="_blank" rel="noopener noreferrer"
+                    <a href="https://github.com/flankerLym/kage_claw" target="_blank" rel="noopener noreferrer"
                         class="btn-command btn-github" title="GitHub" aria-label="GitHub">
                         <svg height="16" viewBox="0 0 16 16" width="16" fill="currentColor">
                             <path
@@ -274,10 +268,7 @@
                         <!-- Staged files appear here -->
                     </div>
                     <div class="input-container">
-                        <button class="btn-attach" id="btn-mic" title="Voice Message (Auto-Stop on silence)"
-                            aria-label="Record voice message">
-                            <span class="material-icons-round">mic</span>
-                        </button>
+
                         <button class="btn-attach" id="btn-attach" title="Attach files or images"
                             aria-label="Attach files or images">
                             <span class="material-icons-round">attach_file</span>
@@ -300,26 +291,6 @@
                                     <span class="material-icons-round"
                                         style="margin-left: 4px; font-size: 16px;">arrow_drop_up</span>
                                 </button>
-                            </div>
-                            <!-- Knowledge Base Selector Dropdown -->
-                            <div class="model-selector-wrapper" id="kb-selector-wrapper" style="position: relative;">
-                                <button class="btn-input-action" id="btn-kb-select"
-                                    title="Select active Knowledge Bases">
-                                    <span class="material-icons-round">library_books</span>
-                                    <span id="active-kb-display">KBs (0)</span>
-                                    <span class="material-icons-round"
-                                        style="margin-left: 4px; font-size: 16px;">arrow_drop_up</span>
-                                </button>
-                                <div class="model-dropdown-menu premium-dropdown" id="kb-dropdown-menu"
-                                    style="display: none; bottom: calc(100% + 12px); top: auto; min-width: 180px; width: max-content; padding: 0; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; z-index: 100; box-shadow: 0 10px 30px rgba(0,0,0,0.5); overflow: hidden; background: var(--bg-secondary);">
-                                    <div style="padding: 10px 12px 6px 12px; display: flex; justify-content: space-between; align-items: center;">
-                                        <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 600;">Collections</span>
-                                        <span class="material-icons-round" onclick="openModal('knowledge-modal'); document.getElementById('kb-dropdown-menu').style.display = 'none';" style="font-size: 16px; color: var(--text-muted); cursor: pointer; transition: color 0.2s;" onmouseover="this.style.color='var(--text-color)'" onmouseout="this.style.color='var(--text-muted)'" title="Manage Collections">settings</span>
-                                    </div>
-                                    <div class="model-dropdown-list" id="kb-dropdown-list" style="max-height: 250px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 2px;">
-                                        <!-- populated dynamically -->
-                                    </div>
-                                </div>
                             </div>
                             <div class="model-dropdown-menu" id="model-dropdown-menu" style="display: none;">
                                 <input type="text" id="model-search-input" placeholder="Search models..."
@@ -386,12 +357,6 @@
                 <button class="settings-sidebar-item active" data-tab="agent" onclick="switchSettingsTab('agent')">
                     <span class="material-icons-round">smart_toy</span><span>Agent</span>
                 </button>
-                <button class="settings-sidebar-item" data-tab="audio" onclick="switchSettingsTab('audio')">
-                    <span class="material-icons-round">mic</span><span>Voice &amp; Audio</span>
-                </button>
-                <button class="settings-sidebar-item" data-tab="update" onclick="switchSettingsTab('update')">
-                    <span class="material-icons-round">system_update</span><span>Update</span>
-                </button>
 
                 <div class="settings-sidebar-section">AI &amp; Models</div>
                 <button class="settings-sidebar-item" data-tab="providers" onclick="switchSettingsTab('providers')">
@@ -430,22 +395,7 @@
                         </div>
                         <span class="material-icons-round dash-arrow">chevron_right</span>
                     </button>
-                    <button class="dashboard-card" onclick="switchSettingsTab('audio')">
-                        <span class="material-icons-round dash-icon">mic</span>
-                        <div class="dash-content">
-                            <div class="dash-title">Voice &amp; Audio</div>
-                            <div class="dash-desc">Speech to text &amp; audio settings</div>
-                        </div>
-                        <span class="material-icons-round dash-arrow">chevron_right</span>
-                    </button>
-                    <button class="dashboard-card" onclick="switchSettingsTab('update')">
-                        <span class="material-icons-round dash-icon">system_update</span>
-                        <div class="dash-content">
-                            <div class="dash-title">Update</div>
-                            <div class="dash-desc">Check for updates &amp; onboard wizard</div>
-                        </div>
-                        <span class="material-icons-round dash-arrow">chevron_right</span>
-                    </button>
+
 
                     <div class="dashboard-section-label">AI &amp; Models</div>
                     <button class="dashboard-card" onclick="switchSettingsTab('providers')">
@@ -640,58 +590,7 @@
                 </div>
 
 
-                <!-- Tab: Audio -->
-                <div class="settings-panel" id="panel-audio" style="display:none">
-                    <div class="field-row field-row-stack">
-                        <label for="s-audio-providerUrl">STT Provider URL</label>
-                        <p class="settings-note">
-                            Leave empty to use OpenAI official endpoint. For <strong>Groq</strong> (free tier,
-                            ultra-fast)
-                            use: <code>https://api.groq.com/openai/v1</code>
-                        </p>
-                        <input type="text" id="s-audio-providerUrl" class="form-input"
-                            placeholder="https://api.groq.com/openai/v1">
-                    </div>
-                    <div class="field-row"><label for="s-audio-apiKey">STT API Key</label><input type="password"
-                            id="s-audio-apiKey" class="form-input" placeholder="gsk_... (Groq) or sk-... (OpenAI)">
-                    </div>
-                    <div class="field-row"><label for="s-audio-model">STT Model</label><input type="text"
-                            id="s-audio-model" class="form-input" placeholder="whisper-large-v3-turbo"></div>
-                    <div class="field-row"><label for="tts-toggle">Text-To-Speech (Bot Voice)</label><label
-                            class="toggle"><input type="checkbox" id="tts-toggle"><span
-                                class="toggle-slider"></span></label></div>
-                    <div class="field-row" id="tts-provider-row" style="display:none">
-                        <label for="s-audio-ttsProvider">TTS Provider</label>
-                        <select id="s-audio-ttsProvider" class="form-input">
-                            <option value="browser">Browser Native Synthesis</option>
-                            <option value="supertonic">Supertonic TTS (Local ONNX)</option>
-                        </select>
-                    </div>
-                    <div class="field-row" id="tts-voice-row" style="display:none">
-                        <label for="s-audio-ttsVoice">TTS Voice</label>
-                        <select id="s-audio-ttsVoice" class="form-input">
-                            <option value="F1">Female 1 (en_female)</option>
-                            <option value="M1">Male 1 (en_male)</option>
-                        </select>
-                    </div>
-                    <div class="field-row" id="tts-lang-row" style="display:none">
-                        <label for="s-audio-ttsLang">TTS Language</label>
-                        <select id="s-audio-ttsLang" class="form-input">
-                            <option value="en">English (en)</option>
-                            <option value="it">Italiano (it)</option>
-                            <option value="es">Español (es)</option>
-                            <option value="fr">Français (fr)</option>
-                            <option value="de">Deutsch (de)</option>
-                            <option value="ja">日本語 (ja)</option>
-                            <option value="na">Auto-detect (na)</option>
-                        </select>
-                    </div>
-                    <div class="field-row" id="tts-speed-row" style="display:none">
-                        <label for="s-audio-ttsSpeed">TTS Speed</label>
-                        <input type="number" id="s-audio-ttsSpeed" class="form-input" min="0.5" max="2.0" step="0.1"
-                            value="1.0">
-                    </div>
-                </div>
+
 
                 <!-- Tab: Tools -->
                 <div class="settings-panel" id="panel-tools" style="display:none">
@@ -899,28 +798,6 @@
                     <div id="channels-detail" style="display:none"></div>
                 </div>
 
-                <!-- Tab: Update -->
-                <div class="settings-panel" id="panel-update" style="display:none">
-                    <div id="update-status-container">
-                        <div class="update-checking"><span class="material-icons-round spin">progress_activity</span>
-                            Loading...</div>
-                    </div>
-
-                    <div class="settings-section-divider" style="margin-top: 2rem;">
-                        <span class="material-icons-round">rocket_launch</span>
-                        <span>Setup Wizard</span>
-                    </div>
-                    <div class="field-row field-row-stack">
-                        <p class="settings-note">Reopen the guided setup to configure provider, credentials, model
-                            and workspace templates.</p>
-                        <button type="button" class="btn-secondary settings-onboard-btn"
-                            onclick="openOnboardFromSettings()">
-                            <span class="material-icons-round"
-                                style="font-size:16px;vertical-align:middle">rocket_launch</span>
-                            Open onboarding wizard
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
@@ -1137,20 +1014,7 @@
         </div>
     </div>
 
-    <!-- ══ Connected Apps Modal ══════════════════════════════════════════ -->
-    <div id="connected-apps-modal" class="modal-backdrop">
-        <div class="modal" style="width: 720px; max-width: 95vw;">
-            <div class="modal-header">
-                <h2><span class="material-icons-round">apps</span> Connected Apps</h2>
-                <button class="btn-icon" aria-label="Close" title="Close" onclick="closeModal('connected-apps-modal')">
-                    <span class="material-icons-round">close</span>
-                </button>
-            </div>
-            <div class="modal-body" style="padding: 24px; overflow-y: auto;">
-                <div id="connected-apps-container"></div>
-            </div>
-        </div>
-    </div>
+
 
     <!-- Context Modal -->
     <div id="context-modal" class="modal-backdrop">
@@ -1354,7 +1218,7 @@
             </div>
         </div>
         <div class="gh-star-actions">
-            <a href="https://github.com/RikyZ90/kageClaw" target="_blank" class="gh-star-btn" id="gh-star-link">
+            <a href="https://github.com/flankerLym/kage_claw" target="_blank" class="gh-star-btn" id="gh-star-link">
                 <span class="material-icons-round" style="font-size:14px">star_border</span> Star
             </a>
             <button class="gh-star-close" id="gh-star-dismiss">Maybe later</button>
@@ -1395,49 +1259,6 @@
         </div>
     </div>
 
-    <!-- RAG Settings Modal -->
-    <div class="modal-backdrop" id="rag-settings-modal" data-backdrop-close="false">
-        <div class="modal" style="width: 500px; max-width: 95vw;">
-            <div class="modal-header">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <span class="material-icons-round">settings</span>
-                    <h2>RAG Settings</h2>
-                </div>
-                <button class="btn-icon" onclick="closeModal('rag-settings-modal')" aria-label="Close modal">
-                    <span class="material-icons-round">close</span>
-                </button>
-            </div>
-            <div class="modal-body" style="padding: 20px;">
-                <p style="margin-bottom:16px; color:var(--text-muted)">Configure the Knowledge Base embedding provider.</p>
-                
-                <div class="field-row">
-                    <label for="s-rag-provider">Embedding Provider</label>
-                    <select id="s-rag-provider" class="form-input">
-                        <option value="local">Local (HuggingFace, Download ~300MB)</option>
-                        <option value="gemini">Gemini (Free tier, text-embedding-004)</option>
-                        <option value="openrouter">OpenRouter (nomic-embed-text)</option>
-                        <option value="openai">OpenAI (text-embedding-3-small)</option>
-                    </select>
-                    <p class="settings-note">Select 'Local' to process documents locally. Select 'Gemini' to use cloud embeddings with zero RAM impact.</p>
-                </div>
-                <div class="field-row">
-                    <label for="s-rag-apiKey">RAG Dedicated API Key (Optional)</label>
-                    <input type="password" id="s-rag-apiKey" class="form-input" placeholder="Leave blank to use provider's chat key">
-                </div>
-                <div class="field-row">
-                    <label for="s-rag-apiBase">API Base (for OpenRouter/Custom)</label>
-                    <input type="text" id="s-rag-apiBase" class="form-input" placeholder="https://openrouter.ai/api/v1">
-                </div>
-                <div class="field-row">
-                    <label for="s-rag-model">Override Model Name (Optional)</label>
-                    <input type="text" id="s-rag-model" class="form-input" placeholder="Leave blank for defaults">
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn-primary" onclick="saveSettings(); closeModal('rag-settings-modal');">Save Settings</button>
-            </div>
-        </div>
-    </div>
 
     <script src="/js/knowledge.js?v=1"></script>
     <script src="/js/utils.js?v=2"></script>

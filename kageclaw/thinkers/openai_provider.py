@@ -97,7 +97,7 @@ class OpenAIThinker(Thinker):
 
         if self._gateway and self._gateway.is_gateway:
             # Some gateways like OpenRouter recommend sending a referrer
-            default_headers.setdefault("HTTP-Referer", "https://github.com/RikyZ90/kageClaw")
+            default_headers.setdefault("HTTP-Referer", "https://github.com/flankerLym/kage_claw")
             default_headers.setdefault("X-Title", "kageClaw")
 
         logger.debug(f"OpenAIThinker init: api_key={'SET' if api_key else 'UNSET'} resolved_key={'SET' if resolved_key else 'UNSET'} base_url={resolved_base}")

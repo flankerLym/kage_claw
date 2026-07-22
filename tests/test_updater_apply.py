@@ -10,7 +10,7 @@ def test_apply_update_returns_manual_report_for_docker(tmp_path):
             "latest": "0.3.8",
             "action_kind": "manual-command",
             "action_label": "Pull latest image",
-            "action_command": "docker pull rikyz90/kageclaw:latest",
+            "action_command": "docker pull flankerLym/kageclaw:latest",
         },
         tmp_path,
     )

@@ -39,7 +39,7 @@ def test_detector_accepts_official_remote_urls(monkeypatch):
     monkeypatch.setattr(
         detector,
         "get_git_remote_url",
-        lambda root=None: "git@github.com:RikyZ90/kageClaw.git",
+        lambda root=None: "git@github.com:flankerLym/kageClaw.git",
     )
 
     assert detector.is_official_repo_checkout() is True
@@ -52,7 +52,7 @@ def test_runtime_metadata_exposes_detection_fields(tmp_path, monkeypatch):
     monkeypatch.setattr(detector, "get_runtime_root_path", lambda: tmp_path)
     monkeypatch.setattr(detector, "get_current_version", lambda: "0.3.7")
     monkeypatch.setattr(detector, "get_installation_method", lambda: "source")
-    monkeypatch.setattr(detector, "get_git_remote_url", lambda root=None: "https://github.com/RikyZ90/kageClaw.git")
+    monkeypatch.setattr(detector, "get_git_remote_url", lambda root=None: "https://github.com/flankerLym/kage_claw.git")
     monkeypatch.setattr(detector, "is_running_as_exe", lambda: False)
 
     metadata = detector.get_runtime_metadata()

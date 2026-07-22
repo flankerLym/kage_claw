@@ -162,7 +162,7 @@ async def _install_plugin_exe(package: str) -> JSONResponse:
     plugins_dir.mkdir(parents=True, exist_ok=True)
 
     tag = f"v{__version__}" if __version__ != "dev" else "main"
-    zip_url = f"https://github.com/RikyZ90/kageClaw/archive/refs/{'tags/' + tag if tag != 'main' else 'heads/main'}.zip"
+    zip_url = f"https://github.com/flankerLym/kage_claw/archive/refs/{'tags/' + tag if tag != 'main' else 'heads/main'}.zip"
 
     try:
         logger.info("Downloading plugin {} from {}", package, zip_url)
@@ -174,7 +174,7 @@ async def _install_plugin_exe(package: str) -> JSONResponse:
                     logger.warning(
                         "Plugin archive for {} not found, falling back to main branch", tag
                     )
-                    zip_url = "https://github.com/RikyZ90/kageClaw/archive/refs/heads/main.zip"
+                    zip_url = "https://github.com/flankerLym/kage_claw/archive/refs/heads/main.zip"
                     resp = await client.get(zip_url)
                 resp.raise_for_status()
                 with open(tmp_path, "wb") as f:
@@ -278,7 +278,7 @@ async def _install_plugin_source(package: str) -> JSONResponse:
     else:
         # tag already computed at function top
         install_target = (
-            f"git+https://github.com/RikyZ90/kageClaw.git@{tag}#subdirectory=plugins/{package}"
+            f"git+https://github.com/flankerLym/kage_claw.git@{tag}#subdirectory=plugins/{package}"
         )
         cmd = [sys.executable, "-m", "pip", "install", install_target]
 
@@ -340,10 +340,10 @@ async def _install_plugin_source(package: str) -> JSONResponse:
                 logger.warning("Pip install for tag {} failed, retrying with main branch...", tag)
                 if package == "kageclaw-rag":
                     install_target = (
-                        "kageclaw[rag] @ git+https://github.com/RikyZ90/kageClaw.git@main"
+                        "kageclaw[rag] @ git+https://github.com/flankerLym/kage_claw.git@main"
                     )
                 else:
-                    install_target = f"git+https://github.com/RikyZ90/kageClaw.git@main#subdirectory=plugins/{package}"
+                    install_target = f"git+https://github.com/flankerLym/kage_claw.git@main#subdirectory=plugins/{package}"
                 cmd[-1] = install_target
                 logger.info("Retrying pip install: {}", " ".join(cmd))
                 proc, stdout, stderr = await _run_pip(cmd)

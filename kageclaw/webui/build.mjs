@@ -6,7 +6,6 @@ import path from 'path';
 const jsFiles = [
     'frontend/js/state.js',
     'frontend/js/auth.js',
-    'frontend/js/knowledge.js',
     'frontend/js/utils.js',
     'frontend/js/realtime.js',
     'frontend/js/api_socket.js',
@@ -14,7 +13,6 @@ const jsFiles = [
     'frontend/js/files.js',
     'frontend/js/ui_panels.js',
     'frontend/js/settings_panel.js',
-    'frontend/js/update_panel.js',
     'frontend/js/onboard_wizard.js',
     'frontend/js/model_selector.js',
     'frontend/js/auth_ui.js',
@@ -23,10 +21,8 @@ const jsFiles = [
     'frontend/js/notification-center.js',
     'frontend/js/main.js',
     'frontend/js/profiles.js',
-    'frontend/js/speech.js',
     'frontend/select_session.js',
     'frontend/js/mcp_manager.js',
-    'frontend/js/connected_apps.js',
     'frontend/js/mentions.js',
     'frontend/js/subagent_ui.js'
 ];

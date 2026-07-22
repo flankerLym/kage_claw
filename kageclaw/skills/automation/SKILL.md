@@ -22,7 +22,7 @@ automation(action="add", message="Time to take a break!", every_seconds=1200)
 
 Dynamic task (agent executes each time):
 ```
-automation(action="add", message="Check RikyZ90/kageclaw GitHub stars and report", every_seconds=600)
+automation(action="add", message="Check flankerLym/kageclaw GitHub stars and report", every_seconds=600)
 ```
 
 One-time scheduled task (compute ISO datetime from current time):

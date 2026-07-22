@@ -1,19 +1,26 @@
 [project]
 name = "kageclaw"
 version = "0.9.10"
-description = "A lightweight personal AI assistant framework"
-readme = { file = "README.md", content-type = "text/markdown" }
+description = "A lightweight personal AI assistant framework with CLI, WebUI, automation, MCP, RAG, and multi-channel integrations"
 requires-python = ">=3.12"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
 authors = [
-    {name = "kageclaw contributors"}
+    { name = "Lym" },
 ]
-keywords = ["ai", "agent", "chatbot"]
+keywords = [
+    "ai",
+    "agent",
+    "assistant",
+    "automation",
+    "chatbot",
+    "mcp",
+    "rag",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: Apache Software License",
-    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
 ]
 
@@ -43,14 +50,8 @@ dependencies = [
     "uvicorn>=0.50.1,<1.0.0",
     "starlette>=1.3.1,<2.0.0",
     "aiofiles>=24.1.0,<26.0.0",
-    "pip-audit>=2.10.1,<3.0.0",
-    "python-multipart>=0.0.32",
-    "pyyaml>=6.0.3,<7.0",
-    "pywebview>=6.2.1,<7.0",
-    "pystray>=0.19.5,<1.0.0",
-    "pillow>=12.3.0,<13.0.0",
-    "python-telegram-bot[socks]>=22.8,<23.0",
-    "python-socks[asyncio]>=2.8.2,<3.0.0",
+    "python-multipart>=0.0.32,<1.0.0",
+    "pyyaml>=6.0.3,<7.0.0",
     "cryptography>=49.0.0",
     "keyring>=24.0.0",
     "filelock>=3.13.0,<4.0.0",
@@ -60,6 +61,7 @@ dependencies = [
 rag = [
     "langchain>=1.3.2",
     "langchain-community>=0.4.2",
+    "langchain-huggingface>=1.2.2",
     "faiss-cpu>=1.14.3",
     "pypdf>=6.14.2",
     "beautifulsoup4>=4.15.0",
@@ -68,10 +70,12 @@ rag = [
 ]
 rag-local = [
     "kageclaw[rag]",
-    "langchain-huggingface>=1.2.2",
     "sentence-transformers>=5.6.0",
 ]
-telegram = []
+telegram = [
+    "python-telegram-bot[socks]>=22.8,<23.0",
+    "python-socks[asyncio]>=2.8.2,<3.0.0",
+]
 slack = [
     "slack-sdk>=3.39.0,<4.0.0",
     "slackify-markdown>=0.2.0,<1.0.0",
@@ -92,39 +96,27 @@ matrix = [
     "matrix-nio>=0.25.2",
     "mistune>=3.0.0,<4.0.0",
     "nh3>=0.2.17,<1.0.0",
-    "cryptography>=46.0.7",
 ]
 mochat = [
     "python-socketio[asyncio]>=5.12.0,<6.0.0",
 ]
+discord = []
+email = []
 langsmith = [
     "langsmith>=0.1.0",
 ]
-windows-native = [
-    "pywebview>=5.3,<7.0",
-    "pystray>=0.19.5,<1.0.0",
-    "pillow>=11.0.0,<13.0.0",
-    "pythonnet>=3.0,<4.0",
-]
 all-channels = [
-    "kageclaw[telegram,slack,dingtalk,feishu,qq,wecom,matrix]",
-]
-dev = [
-    "pytest>=9.1.1,<10.0.0",
-    "pytest-asyncio>=1.4.0,<2.0.0",
-    "httpx[test]>=0.28.1,<1.0.0",
-    "ruff>=0.15.20",
-    "pyinstaller>=6.21.0,<7.0.0",
+    "kageclaw[telegram,slack,dingtalk,feishu,qq,wecom,matrix,mochat,discord,email]",
 ]
 
 [project.scripts]
 kageclaw = "kageclaw.cli.commands:app"
 
-[project.gui-scripts]
-kageclaw-desktop = "kageclaw.desktop.__main__:main"
+[project.urls]
+Repository = "https://github.com/flankerLym/kage_claw"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [tool.hatch.metadata]
@@ -134,32 +126,28 @@ allow-direct-references = true
 include = [
     "kageclaw/**/*.py",
     "kageclaw/**/*.json",
-    "kageclaw/templates/**/*.md",
-    "kageclaw/skills/**/*.md",
-    "kageclaw/skills/**/*.sh",
+    "kageclaw/**/*.md",
+    "kageclaw/**/*.sh",
+    "kageclaw/**/*.template",
     "kageclaw/webui/static/**/*",
 ]
 
 [tool.hatch.build.targets.wheel]
 packages = ["kageclaw"]
 
-[tool.hatch.build.targets.wheel.sources]
-"kageclaw" = "kageclaw"
-
-[tool.hatch.build.targets.wheel.force-include]
-"assets" = "kageclaw/assets"
-
-
 [tool.hatch.build.targets.sdist]
 include = [
     "kageclaw/",
-    "README.md",
-    "LICENSE",
+    "tests/",
+    "pyproject.toml",
+    "Dockerfile",
+    "docker-compose.yml",
+    "entrypoint.sh",
 ]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "N", "W"]
@@ -177,14 +165,12 @@ filterwarnings = [
     "ignore::telegram.warnings.PTBDeprecationWarning",
 ]
 
-[tool.uv.workspace]
-members = ["plugins/*"]
-
-[tool.uv.sources]
-kageclaw = { workspace = true }
-
 [dependency-groups]
 dev = [
-    "pytest>=9.1.1",
-    "pytest-asyncio>=1.4.0",
+    "pytest>=9.1.1,<10.0.0",
+    "pytest-asyncio>=1.4.0,<2.0.0",
+    "httpx[test]>=0.28.1,<1.0.0",
+    "ruff>=0.15.20",
+    "pip-audit>=2.10.1,<3.0.0",
+    "pyinstaller>=6.21.0,<7.0.0",
 ]

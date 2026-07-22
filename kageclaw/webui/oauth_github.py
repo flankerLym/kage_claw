@@ -48,7 +48,7 @@ def _base64url_encode(raw: bytes) -> str:
 def _openrouter_headers(extra: dict[str, str] | None = None) -> dict[str, str]:
     headers = {
         "X-Title": "kageClaw",
-        "HTTP-Referer": "https://github.com/RikyZ90/kageClaw",
+        "HTTP-Referer": "https://github.com/flankerLym/kage_claw",
     }
     if extra:
         headers.update(extra)
