@@ -1,0 +1,117 @@
+"""Auto-discovery for built-in channel modules and external plugins."""
+
+from __future__ import annotations
+
+import importlib
+import pkgutil
+from typing import TYPE_CHECKING
+
+from loguru import logger
+
+if TYPE_CHECKING:
+    from kageclaw.integrations.base import BaseChannel
+
+_INTERNAL = frozenset({"base", "manager", "registry"})
+
+
+def discover_channel_names() -> list[str]:
+    """Return all built-in channel module names by scanning the package (zero imports)."""
+    import kageclaw.integrations as pkg
+
+    return [
+        name
+        for _, name, ispkg in pkgutil.iter_modules(pkg.__path__)
+        if name not in _INTERNAL and not ispkg
+    ]
+
+
+def load_channel_class(module_name: str) -> type[BaseChannel]:
+    """Import *module_name* and return the first BaseChannel subclass found."""
+    import sys
+    from kageclaw.integrations.base import BaseChannel as _Base
+
+    full_mod_name = f"kageclaw.integrations.{module_name}"
+    if full_mod_name in sys.modules:
+        mod = importlib.reload(sys.modules[full_mod_name])
+    else:
+        mod = importlib.import_module(full_mod_name)
+    for attr in dir(mod):
+        obj = getattr(mod, attr)
+        if isinstance(obj, type) and issubclass(obj, _Base) and obj is not _Base:
+            return obj
+    raise ImportError(f"No BaseChannel subclass in kageclaw.integrations.{module_name}")
+
+
+def discover_plugins() -> dict[str, type[BaseChannel]]:
+    """Discover external channel plugins registered via entry_points."""
+    from importlib.metadata import entry_points
+
+    plugins: dict[str, type[BaseChannel]] = {}
+    for ep in entry_points(group="kageclaw.integrations"):
+        try:
+            cls = ep.load()
+            plugins[ep.name] = cls
+        except Exception:
+            pass
+    return plugins
+
+
+def discover_local_plugins() -> dict[str, type[BaseChannel]]:
+    """Discover local plugins stored in the user's plugins directory."""
+    import sys
+    from kageclaw.config.paths import get_plugins_dir
+    from kageclaw.integrations.base import BaseChannel as _Base
+
+    plugins_dir = get_plugins_dir()
+    if str(plugins_dir) not in sys.path:
+        sys.path.append(str(plugins_dir))
+
+    plugins: dict[str, type[BaseChannel]] = {}
+    if not plugins_dir.exists():
+        return plugins
+
+    for _, name, ispkg in pkgutil.iter_modules([str(plugins_dir)]):
+        if not ispkg:
+            continue
+        # Force re-scan for newly-extracted packages
+        if name in sys.modules:
+            del sys.modules[name]
+        try:
+            mod = importlib.import_module(name)
+            for attr in dir(mod):
+                obj = getattr(mod, attr)
+                if isinstance(obj, type) and issubclass(obj, _Base) and obj is not _Base:
+                    # Strip 'kageclaw-channel-' prefix if it exists to get the short name
+                    short_name = name.replace("kageclaw-channel-", "").replace("kageclaw_channel_", "").replace("kageclaw_", "")
+                    obj._local_package_name = name  # Preserve for uninstall
+                    plugins[short_name] = obj
+                    break
+        except Exception as e:
+            logger.warning("Failed to load local plugin {}: {}", name, e)
+
+    return plugins
+
+
+def discover_all() -> dict[str, type[BaseChannel]]:
+    """Return all channels: built-in (pkgutil) merged with external (entry_points).
+
+    Built-in channels take priority — an external plugin cannot shadow a built-in name.
+    """
+    builtin: dict[str, type[BaseChannel]] = {}
+    for modname in discover_channel_names():
+        try:
+            builtin[modname] = load_channel_class(modname)
+        except ImportError as e:
+            logger.debug("Channel '{}' not loadable: {}", modname, e)
+
+    external = discover_plugins()
+    local = discover_local_plugins()
+    
+    # Merge external and local, with local overriding external if duplicated
+    all_external = {**external, **local}
+    
+    shadowed = set(all_external) & set(builtin)
+    if shadowed:
+        logger.warning("Plugin(s) shadowed by built-in channels (ignored): {}", shadowed)
+
+    return {**all_external, **builtin}

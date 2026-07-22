@@ -1,0 +1,12 @@
+{
+  "name": "kageclaw-webui",
+  "version": "0.9.10",
+  "description": "kageClaw WebUI static assets",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  }
+}
